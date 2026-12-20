@@ -51,7 +51,7 @@
       `• Bowl: ${item.name}${detailPart}\n` +
       `• Quantity: ${qty}\n` +
       `• Offer Price Total: ${total}\n\n` +
-      `Please confirm availability and free delivery details.`;
+      `Please confirm availability and order details.`;
     return buildWhatsAppUrl(msg);
   }
 
@@ -92,13 +92,6 @@
     ["nav-wa-cta", "hero-wa-cta", "floating-wa"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.href = generalOrderUrl;
-    });
-
-    const deliveryInquiryUrl = buildWhatsAppUrl(
-      `Hello ${cfg.brandName || "Healthilicious"}! I would like to know more about delivery beyond Phoolbagan, Kankurgachi, Beliaghata & Sealdah.`
-    );
-    document.querySelectorAll(".js-wa-delivery").forEach((el) => {
-      el.href = deliveryInquiryUrl;
     });
 
     const socialRow = document.getElementById("social-links");
@@ -478,7 +471,7 @@
       const fullMsg =
         `Hello ${cfg.brandName || "Healthilicious"}!\n` +
         `Name: ${name}\n` +
-        (area ? `Delivery Area: ${area}\n` : "") +
+        (area ? `Area: ${area}\n` : "") +
         `Order / Inquiry: ${message}`;
 
       window.open(buildWhatsAppUrl(fullMsg), "_blank", "noopener,noreferrer");

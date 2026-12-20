@@ -15,7 +15,7 @@ window.SHOP_CONFIG = {
   secondaryPhone: "+91 90382 66178",
   currency: "₹",
   email: "",
-  address: "FREE DELIVERY in Phoolbagan, Kankurgachi, Beliaghata & Sealdah! 💚",
+  address: "Phoolbagan, Kankurgachi, Beliaghata & Sealdah (Kolkata)",
   hours: "Offer Valid: 15th Dec – 24th Dec & 28th Dec – 5th Jan | Freshly Prepared Daily",
   footerCopy: "Eat Healthy, Celebrate Joy! Goodness in Every Bowl.",
   offers: {
