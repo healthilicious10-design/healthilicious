@@ -42,7 +42,7 @@ window.MENU_ITEMS = [
     protein: "13–15 g Protein",
     calories: "Festive Offer",
     badge: "Festive Offer",
-    image: "assets/egg-protein-bowl.jpg",
+    image: "assets/mini-egg-bowl.jpg",
     emoji: "🥚",
     description: "1 Boiled Egg, Carrot, Beetroot, Chickpea, Black Chana, Corn & Free Green Chutney."
   },
@@ -56,7 +56,7 @@ window.MENU_ITEMS = [
     protein: "16–20 g Protein",
     calories: "Festive Offer",
     badge: "Festive Offer",
-    image: "assets/egg-protein-bowl.jpg",
+    image: "assets/large-egg-bowl.jpg",
     emoji: "🥚",
     description: "1 Boiled Egg, Carrot, Beetroot, Chickpea, Black Chana, Corn, Broccoli & Free Green Chutney."
   },
@@ -72,7 +72,7 @@ window.MENU_ITEMS = [
     protein: "35–38 g Protein",
     calories: "High Protein",
     badge: "Most Ordered",
-    image: "assets/chicken-quinoa-bowl.jpg",
+    image: "assets/medium-chicken-bowl.jpg",
     emoji: "🍗",
     description: "1 Boiled Egg, 100g Chicken, Carrot, Beetroot, Chickpea, Black Chana, Corn, Broccoli, Lettuce & Free Green Chutney."
   },
@@ -88,7 +88,7 @@ window.MENU_ITEMS = [
     protein: "50–53 g Protein",
     calories: "Max Protein",
     badge: "Most Ordered",
-    image: "assets/chicken-quinoa-bowl.jpg",
+    image: "assets/large-chicken-bowl.jpg",
     emoji: "🍗",
     description: "1 Boiled Egg, 150g Chicken, Carrot, Beetroot, Chickpea, Black Chana, Corn, Broccoli, Lettuce & Free Green Chutney."
   },
@@ -104,7 +104,7 @@ window.MENU_ITEMS = [
     protein: "10–13 gm Protein",
     calories: "Fresh Veg",
     badge: "Veg",
-    image: "assets/falafel-chickpea-bowl.jpg",
+    image: "assets/mini-veg-bowl.jpg",
     emoji: "🥗",
     description: "Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Lettuce & Free Green Chutney."
   },
@@ -118,7 +118,7 @@ window.MENU_ITEMS = [
     protein: "13–15 gm Protein",
     calories: "With Tofu",
     badge: "Veg + Tofu",
-    image: "assets/paneer-power-bowl.jpg",
+    image: "assets/mid-veg-bowl.jpg",
     emoji: "🥗",
     description: "Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Broccoli, Tofu, Lettuce & Free Green Chutney."
   },
@@ -134,7 +134,7 @@ window.MENU_ITEMS = [
     protein: "25–27 gm Protein",
     calories: "Soya & Tofu",
     badge: "Most Ordered",
-    image: "assets/paneer-power-bowl.jpg",
+    image: "assets/large-veg-bowl.jpg",
     emoji: "🥗",
     description: "Soya Chunk, Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Broccoli, Tofu, Capsicum, Lettuce & Free Green Chutney."
   },
@@ -148,7 +148,7 @@ window.MENU_ITEMS = [
     protein: "30–35 gm Protein",
     calories: "Soya, Tofu & Mushroom",
     badge: "30–35g Protein",
-    image: "assets/paneer-power-bowl.jpg",
+    image: "assets/extra-large-veg-bowl.jpg",
     emoji: "🥗",
     description: "Soya Chunk, Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Broccoli, Tofu, Capsicum, Mushroom, Lettuce & Free Green Chutney."
   },
@@ -194,7 +194,7 @@ window.MENU_ITEMS = [
     protein: "Pomegranate & Chia",
     calories: "Energy Boost",
     badge: "Offer ₹99",
-    image: "assets/rainbow-fruit-bowl.jpg",
+    image: "assets/festive-oats-bowl.jpg",
     emoji: "🥣",
     description: "Ingredients: Oats, Apple, Banana, Pomegranate, Curd & Chia Seeds. A hearty, antioxidant-rich healthy treat."
   },
@@ -210,7 +210,7 @@ window.MENU_ITEMS = [
     protein: "Combo Deal",
     calories: "Save ₹8 Extra",
     badge: "Combo ₹110",
-    image: "assets/banana-oats-bowl.jpg",
+    image: "assets/combo-oats-fruit-bowl.jpg",
     emoji: "🎁",
     description: "Includes both Santa's Banana Oats Bowl + Christmas Rainbow Fruit Bowl together at a special combo offer price."
   }
