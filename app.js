@@ -67,7 +67,6 @@
     setText("footer-brand", cfg.brandName);
     setText("copyright-brand", cfg.brandName);
     setText("footer-copy", cfg.footerCopy);
-    setText("contact-address", cfg.address);
     setText("contact-hours", cfg.hours);
     setText("year", String(new Date().getFullYear()));
 
@@ -137,137 +136,122 @@
     }
   }
 
-  // --- Photorealistic 3D Hero Stage ---
-  function initHero3DStage() {
-    const viewport = document.getElementById("bowl-3d-viewport");
-    const frame = viewport ? viewport.querySelector(".bowl-3d-frame") : null;
-    const shadow = viewport ? viewport.querySelector(".bowl-3d-shadow") : null;
-    const imgEl = document.getElementById("stage-bowl-img");
-    const proteinEl = document.getElementById("stage-protein-tag");
-    const calEl = document.getElementById("stage-cal-tag");
-    const captionEl = document.getElementById("stage-dish-caption");
-    const orderBtn = document.getElementById("stage-order-btn");
-    const switcher = document.getElementById("stage-switcher");
+  // --- Hero Featured Bowls Carousel (Chicken Bowl, Veg Bowl, Oats Bowl) ---
+  function initHeroCarousel() {
+    const carousel = document.getElementById("hero-carousel");
+    const track = document.getElementById("carousel-track");
+    const dotsWrap = document.getElementById("carousel-dots");
 
-    if (!viewport || !frame || !imgEl || !switcher) return;
+    if (!carousel || !track || !dotsWrap) return;
 
-    // Pick 4 representative bowls across Oats, Egg, Chicken, Veg
-    const pickIds = [
-      "large-chicken-bowl",
-      "santas-banana-oats",
-      "christmas-rainbow-fruit",
-      "extra-large-veg-bowl"
+    const featuredIds = [
+      { id: "large-chicken-bowl", tab: "Chicken Bowl" },
+      { id: "large-veg-bowl", tab: "Veg Bowl" },
+      { id: "santas-banana-oats", tab: "Oats Bowl" },
+      { id: "broccoli-cream-soup", tab: "Winter Soup" },
+      { id: "chocolate-protein-shake", tab: "Protein Shake" }
     ];
-    let featured = pickIds.map((id) => items.find((i) => i.id === id)).filter(Boolean);
-    if (featured.length === 0) featured = items.filter((i) => i.image).slice(0, 4);
-    if (featured.length === 0) return;
 
-    function selectBowl(item) {
-      imgEl.style.opacity = "0.65";
-      imgEl.src = item.image;
-      imgEl.alt = item.name;
-      imgEl.onload = () => {
-        imgEl.style.opacity = "1";
-      };
+    const slides = featuredIds
+      .map((entry) => {
+        const item = items.find((i) => i.id === entry.id);
+        return item ? { item, tab: entry.tab } : null;
+      })
+      .filter(Boolean);
 
-      if (proteinEl) proteinEl.textContent = item.protein || item.badge || "Fresh Bowl";
-      if (calEl) calEl.textContent = `Offer ${formatPrice(item.price)}`;
-      if (captionEl) captionEl.textContent = item.name;
-      if (orderBtn) orderBtn.href = buildItemOrderUrl(item, 1);
+    if (slides.length === 0) return;
 
-      switcher.querySelectorAll(".stage-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.id === item.id);
-      });
-    }
-
-    const shortLabels = {
-      "large-chicken-bowl": "Chicken",
-      "santas-banana-oats": "Banana Oats",
-      "christmas-rainbow-fruit": "Rainbow Fruit",
-      "extra-large-veg-bowl": "XL Veg"
-    };
-
-    switcher.innerHTML = featured
-      .map((item, idx) => {
-        const label = shortLabels[item.id] || item.name.split(" ").slice(0, 2).join(" ");
+    track.innerHTML = slides
+      .map(({ item }) => {
+        const strike = item.regularPrice
+          ? `<span class="price-strike">${escapeHtml(formatPrice(item.regularPrice))}</span>`
+          : "";
         return `
-          <button type="button" class="stage-btn ${idx === 0 ? "active" : ""}" data-id="${escapeHtml(item.id)}">
-            <img src="${escapeHtml(item.image)}" alt="" loading="lazy" decoding="async">
-            <span>${escapeHtml(label)}</span>
-          </button>`;
+          <div class="carousel-slide">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" width="720" height="540" decoding="async">
+            <div class="carousel-slide-overlay">
+              <div class="carousel-slide-meta">
+                <span class="carousel-slide-badge">${escapeHtml(item.protein || item.category)}</span>
+                <h2 class="carousel-slide-title">${escapeHtml(item.name)}</h2>
+                <p class="carousel-slide-sub">${escapeHtml(item.unit || "")}</p>
+              </div>
+              <div class="carousel-slide-cta">
+                <span class="carousel-price">${strike}${escapeHtml(formatPrice(item.price))}</span>
+                <a href="${escapeHtml(buildItemOrderUrl(item, 1))}" class="btn btn-wa btn-sm" target="_blank" rel="noopener noreferrer">
+                  Order Now →
+                </a>
+              </div>
+            </div>
+          </div>`;
       })
       .join("");
 
-    switcher.querySelectorAll(".stage-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const found = featured.find((i) => i.id === btn.dataset.id);
-        if (found) selectBowl(found);
-      });
-    });
+    dotsWrap.innerHTML = slides
+      .map(
+        ({ tab }, idx) => `
+          <button
+            type="button"
+            class="carousel-dot ${idx === 0 ? "active" : ""}"
+            role="tab"
+            aria-selected="${idx === 0 ? "true" : "false"}"
+            aria-label="${escapeHtml(tab)}"
+            data-slide="${idx}"
+          ></button>`
+      )
+      .join("");
 
-    selectBowl(featured[0]);
+    let current = 0;
+    let timerId = null;
 
-    if (reducedMotion) return;
-
-    let isDragging = false;
-    let raf = null;
-
-    function apply3DTilt(nx, ny) {
-      const rx = (-ny * 12).toFixed(2);
-      const ry = (nx * 14).toFixed(2);
-      const mx = (50 + nx * 35).toFixed(1);
-      const my = (45 + ny * 35).toFixed(1);
-
-      if (raf) cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        frame.style.transform = `translateZ(26px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-        frame.style.setProperty("--mx", `${mx}%`);
-        frame.style.setProperty("--my", `${my}%`);
-
-        if (shadow) {
-          shadow.style.setProperty("--sx", `${(-nx * 16).toFixed(1)}px`);
-          shadow.style.setProperty("--sy", `${(-ny * 10).toFixed(1)}px`);
-        }
-
-        viewport.querySelectorAll(".stage-floating-tag").forEach((tag) => {
-          tag.style.transform = `translate3d(${(nx * 10).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 64px)`;
-        });
+    function goTo(index) {
+      current = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dotsWrap.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
+        const active = idx === current;
+        dot.classList.toggle("active", active);
+        dot.setAttribute("aria-selected", String(active));
       });
     }
 
-    function reset3DTilt() {
-      if (raf) cancelAnimationFrame(raf);
-      frame.style.transform = "translateZ(24px)";
-      if (shadow) {
-        shadow.style.setProperty("--sx", "0px");
-        shadow.style.setProperty("--sy", "0px");
+    function stopAuto() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
       }
-      viewport.querySelectorAll(".stage-floating-tag").forEach((tag) => {
-        tag.style.transform = "translateZ(62px)";
-      });
     }
 
-    viewport.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("a")) return;
-      isDragging = true;
-      viewport.setPointerCapture(e.pointerId);
+    function startAuto() {
+      if (reducedMotion || timerId) return;
+      timerId = setInterval(() => goTo(current + 1), 4200);
+    }
+
+    dotsWrap.querySelectorAll(".carousel-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goTo(Number(dot.dataset.slide) || 0);
+      });
     });
 
-    viewport.addEventListener("pointermove", (e) => {
-      if (!isDragging && e.pointerType === "touch") return;
-      const rect = viewport.getBoundingClientRect();
-      const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
-      const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
-      apply3DTilt(nx, ny);
-    });
+    // Touch swipe support
+    let touchStartX = 0;
+    track.addEventListener("touchstart", (e) => {
+      touchStartX = e.touches[0].clientX;
+      stopAuto();
+    }, { passive: true });
+    track.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        goTo(dx < 0 ? current + 1 : current - 1);
+      }
+      startAuto();
+    }, { passive: true });
 
-    const release = () => {
-      isDragging = false;
-      reset3DTilt();
-    };
-    viewport.addEventListener("pointerup", release);
-    viewport.addEventListener("pointercancel", release);
-    viewport.addEventListener("pointerleave", release);
+    carousel.addEventListener("mouseenter", stopAuto);
+    carousel.addEventListener("mouseleave", startAuto);
+    carousel.addEventListener("focusin", stopAuto);
+    carousel.addEventListener("focusout", startAuto);
+
+    goTo(0);
+    startAuto();
   }
 
   // --- 3D Pointer Tilt Physics for Cards ---
@@ -305,6 +289,8 @@
     "Non-Veg Bowls",
     "Veg Bowls",
     "Oats & Fruits",
+    "Winter Soups",
+    "Shakes & Smoothies",
     "Combos"
   ];
 
@@ -498,7 +484,7 @@
   document.querySelectorAll(".tilt-card").forEach(attach3DTilt);
 
   hydrateShopDetails();
-  initHero3DStage();
+  initHeroCarousel();
   renderCategories();
   renderMenu();
 })();

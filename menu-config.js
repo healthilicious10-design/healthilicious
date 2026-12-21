@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * HEALTHILICIOUS — MENU & SHOP CONFIGURATION
- * Updated from your Christmas & New Year Special Menu flyers.
+ * Includes Protein Bowls, Oats & Fruits, Combos, Winter Soups, and Shakes & Smoothies.
  * ============================================================================
  */
 
@@ -15,9 +15,8 @@ window.SHOP_CONFIG = {
   secondaryPhone: "+91 90382 66178",
   currency: "₹",
   email: "",
-  address: "Phoolbagan, Kankurgachi, Beliaghata & Sealdah (Kolkata)",
-  hours: "Offer Valid: 15th Dec – 24th Dec & 28th Dec – 5th Jan | Freshly Prepared Daily",
-  footerCopy: "Eat Healthy, Celebrate Joy! Goodness in Every Bowl.",
+  hours: "8:00 AM – 8:30 PM | Bowls Freshly Prepared • Soups & Shakes Pre-order Only",
+  footerCopy: "Eat Healthy, Celebrate Joy! Goodness in Every Bowl, Warm Soups & Nourishing Shakes.",
   offers: {
     festiveBanner: "Christmas & New Year Special Offer • Valid 15th–24th Dec & 28th Dec–5th Jan",
     subscription: "Extra 5% Off on Monthly Subscription + Free Green Chutney with Veg & Non-Veg Bowls!"
@@ -26,9 +25,7 @@ window.SHOP_CONFIG = {
 };
 
 /**
- * HEALTHILICIOUS MENU ITEMS
- * Includes Regular Price (strikethrough) + Offer Price, exact protein counts,
- * and ingredients from your Veg, Non-Veg, and Oats/Fruit flyers.
+ * HEALTHILICIOUS COMPLETE MENU ITEMS
  */
 window.MENU_ITEMS = [
   // --- Non-Veg Protein Bowls (First in "All" list) ---
@@ -58,7 +55,7 @@ window.MENU_ITEMS = [
     badge: "Festive Offer",
     image: "assets/large-egg-bowl.jpg",
     emoji: "🥚",
-    description: "1 Boiled Egg, Carrot, Beetroot, Chickpea, Black Chana, Corn, Broccoli & Free Green Chutney."
+    description: "2 Boiled Eggs, Carrot, Beetroot, Chickpea, Black Chana, Corn, Broccoli & Free Green Chutney."
   },
   {
     id: "medium-chicken-bowl",
@@ -106,7 +103,7 @@ window.MENU_ITEMS = [
     badge: "Veg",
     image: "assets/mini-veg-bowl.jpg",
     emoji: "🥗",
-    description: "Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Lettuce & Free Green Chutney."
+    description: "Soya Chunks, Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Lettuce & Free Green Chutney."
   },
   {
     id: "mid-veg-bowl",
@@ -116,11 +113,11 @@ window.MENU_ITEMS = [
     regularPrice: 99,
     unit: "Mid + Free Chutney",
     protein: "13–15 gm Protein",
-    calories: "With Tofu",
-    badge: "Veg + Tofu",
+    calories: "With Tofu/ Paneer",
+    badge: "Veg + Tofu/ Paneer",
     image: "assets/mid-veg-bowl.jpg",
     emoji: "🥗",
-    description: "Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Broccoli, Tofu, Lettuce & Free Green Chutney."
+    description: "Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Broccoli, Tofu/ Paneer, Lettuce & Free Green Chutney."
   },
   {
     id: "large-veg-bowl",
@@ -132,11 +129,11 @@ window.MENU_ITEMS = [
     regularPrice: 139,
     unit: "Large + Free Chutney",
     protein: "25–27 gm Protein",
-    calories: "Soya & Tofu",
+    calories: "Soya & Tofu/ Paneer",
     badge: "Most Ordered",
     image: "assets/large-veg-bowl.jpg",
     emoji: "🥗",
-    description: "Soya Chunk, Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Broccoli, Tofu, Capsicum, Lettuce & Free Green Chutney."
+    description: "Soya Chunk, Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Broccoli, Tofu/ Paneer, Capsicum, Lettuce & Free Green Chutney."
   },
   {
     id: "extra-large-veg-bowl",
@@ -146,11 +143,11 @@ window.MENU_ITEMS = [
     regularPrice: 169,
     unit: "XL + Free Chutney",
     protein: "30–35 gm Protein",
-    calories: "Soya, Tofu & Mushroom",
+    calories: "Soya, Tofu/ Paneer & Mushroom",
     badge: "30–35g Protein",
     image: "assets/extra-large-veg-bowl.jpg",
     emoji: "🥗",
-    description: "Soya Chunk, Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Broccoli, Tofu, Capsicum, Mushroom, Lettuce & Free Green Chutney."
+    description: "Soya Chunk, Carrot, Beetroot, Chickpea, Black Chana, Corn, Onion, Tomato, Cucumber, Broccoli, Tofu/ Paneer, Capsicum, Mushroom, Lettuce & Free Green Chutney."
   },
 
   // --- Oats & Fruits ---
@@ -186,7 +183,7 @@ window.MENU_ITEMS = [
   },
   {
     id: "festive-oats-bowl",
-    name: "Festive Oats Bowl",
+    name: "Large Festive Oats Bowl",
     category: "Oats & Fruits",
     price: 99,
     regularPrice: 109,
@@ -197,6 +194,298 @@ window.MENU_ITEMS = [
     image: "assets/festive-oats-bowl.jpg",
     emoji: "🥣",
     description: "Ingredients: Oats, Apple, Banana, Pomegranate, Curd & Chia Seeds. A hearty, antioxidant-rich healthy treat."
+  },
+
+  // --- Winter Soups (Pre-order Only) ---
+  {
+    id: "classic-tomato-soup",
+    name: "Classic Tomato Soup",
+    category: "Winter Soups",
+    price: 49,
+    unit: "Vegetarian Soup • Pre-order Only",
+    protein: "Warm & Fresh",
+    badge: "Veg Soup",
+    image: "assets/soup-classic-tomato.jpg",
+    emoji: "🍅",
+    description: "Rich, comforting slow-simmered ripe tomato soup finished with fresh basil and light cream swirl."
+  },
+  {
+    id: "garden-vegetable-soup",
+    name: "Garden Vegetable Soup",
+    category: "Winter Soups",
+    price: 49,
+    unit: "Vegetarian Soup • Pre-order Only",
+    protein: "Fiber Rich",
+    badge: "Veg Soup",
+    image: "assets/soup-garden-vegetable.jpg",
+    emoji: "🥕",
+    description: "Hearty clear-style vegetable broth loaded with sweet corn, carrots, green peas, and garden herbs."
+  },
+  {
+    id: "broccoli-cream-soup",
+    name: "Broccoli Cream Soup",
+    category: "Winter Soups",
+    price: 69,
+    unit: "Vegetarian Soup • Pre-order Only",
+    protein: "Antioxidant Rich",
+    badge: "Veg Soup",
+    image: "assets/soup-broccoli-cream.jpg",
+    emoji: "🥦",
+    description: "Velvety blended green broccoli soup topped with steamed broccoli florets and cracked black pepper."
+  },
+  {
+    id: "carrot-ginger-soup",
+    name: "Carrot Ginger Soup",
+    category: "Winter Soups",
+    price: 49,
+    unit: "Vegetarian Soup • Pre-order Only",
+    protein: "Immunity Boost",
+    badge: "Veg Soup",
+    image: "assets/soup-carrot-ginger.jpg",
+    emoji: "🥕",
+    description: "Silky winter carrot soup infused with warming fresh ginger and garnished with herbs."
+  },
+  {
+    id: "chicken-clear-soup",
+    name: "Chicken Clear Soup",
+    category: "Winter Soups",
+    price: 69,
+    unit: "Non-Veg Soup • Pre-order Only",
+    protein: "Lean Chicken",
+    badge: "Non-Veg Soup",
+    image: "assets/soup-chicken-clear.jpg",
+    emoji: "🍲",
+    description: "Light, nourishing aromatic broth filled with tender shredded chicken and fresh coriander."
+  },
+  {
+    id: "chicken-sweet-corn-soup",
+    name: "Chicken Sweet Corn Soup",
+    category: "Winter Soups",
+    price: 79,
+    unit: "Non-Veg Soup • Pre-order Only",
+    protein: "High Protein",
+    badge: "Non-Veg Soup",
+    image: "assets/soup-chicken-sweet-corn.jpg",
+    emoji: "🌽",
+    description: "Classic comforting winter favorite with tender shredded chicken, golden sweet corn, and herbs."
+  },
+  {
+    id: "chicken-vegetable-soup",
+    name: "Chicken Vegetable Soup",
+    category: "Winter Soups",
+    price: 79,
+    unit: "Non-Veg Soup • Pre-order Only",
+    protein: "Protein & Veggies",
+    badge: "Non-Veg Soup",
+    image: "assets/soup-chicken-vegetable.jpg",
+    emoji: "🍗",
+    description: "Wholesome protein-packed bowl combining tender chicken chunks with carrots, peas, and fresh greens."
+  },
+  {
+    id: "egg-drop-soup",
+    name: "Egg Drop Soup",
+    category: "Winter Soups",
+    price: 59,
+    unit: "Non-Veg Soup • Pre-order Only",
+    protein: "Egg Protein",
+    badge: "Non-Veg Soup",
+    image: "assets/soup-egg-drop.jpg",
+    emoji: "🥚",
+    description: "Warm savory seasoned broth swirled with silky ribbons of fresh beaten egg and herbs."
+  },
+  {
+    id: "ruby-beetroot-soup",
+    name: "Ruby Beetroot Soup",
+    category: "Winter Soups",
+    price: 59,
+    unit: "Signature Soup • Pre-order Only",
+    protein: "Iron & Antioxidants",
+    badge: "Signature",
+    image: "assets/soup-ruby-beetroot.jpg",
+    emoji: "❤️",
+    description: "Vibrant crimson roasted beetroot soup blended smooth for natural winter warmth and vitality."
+  },
+  {
+    id: "creamy-pumpkin-soup",
+    name: "Creamy Pumpkin Soup",
+    category: "Winter Soups",
+    price: 59,
+    unit: "Signature Soup • Pre-order Only",
+    protein: "Vitamin A Rich",
+    badge: "Signature",
+    image: "assets/soup-creamy-pumpkin.jpg",
+    emoji: "🎃",
+    description: "Smooth, naturally sweet golden pumpkin soup topped with toasted pumpkin seeds."
+  },
+  {
+    id: "protein-lentil-soup",
+    name: "Protein Lentil Soup",
+    category: "Winter Soups",
+    price: 59,
+    unit: "Signature Soup • Pre-order Only",
+    protein: "Plant Protein",
+    badge: "Signature",
+    image: "assets/soup-protein-lentil.jpg",
+    emoji: "🥣",
+    description: "Hearty spiced lentil soup packed with clean plant-based protein and warming winter spices."
+  },
+  {
+    id: "hot-and-sour-soup",
+    name: "Hot & Sour Soup",
+    category: "Winter Soups",
+    price: 59,
+    unit: "Signature Soup • Pre-order Only",
+    protein: "Tangy & Spicy",
+    badge: "Signature",
+    image: "assets/soup-hot-and-sour.jpg",
+    emoji: "🌶️",
+    description: "Zesty peppery broth loaded with mushrooms, crunchy vegetables, and balanced tangy spice."
+  },
+
+  // --- Shakes & Smoothies (Pre-order Only) ---
+  {
+    id: "banana-shake",
+    name: "Banana Shake",
+    category: "Shakes & Smoothies",
+    price: 39,
+    unit: "Fruit Shake • Pre-order Only",
+    protein: "Natural Energy",
+    badge: "Fruit Shake",
+    image: "assets/shake-banana.jpg",
+    emoji: "🍌",
+    description: "Thick, creamy shake blended fresh with ripe bananas for instant, guilt-free energy."
+  },
+  {
+    id: "mango-magic-shake",
+    name: "Mango Magic",
+    category: "Shakes & Smoothies",
+    price: 49,
+    unit: "Fruit Shake • Pre-order Only",
+    protein: "Fresh Fruit",
+    badge: "Fruit Shake",
+    image: "assets/shake-mango-magic.jpg",
+    emoji: "🥭",
+    description: "Sweet, velvety mango shake bursting with tropical ripe mango goodness."
+  },
+  {
+    id: "chikoo-shake",
+    name: "Chikoo Shake",
+    category: "Shakes & Smoothies",
+    price: 49,
+    unit: "Fruit Shake • Pre-order Only",
+    protein: "Fiber & Energy",
+    badge: "Fruit Shake",
+    image: "assets/shake-chikoo.jpg",
+    emoji: "🥤",
+    description: "Naturally caramel-sweet chikoo blended smooth into a wholesome, satisfying fruit shake."
+  },
+  {
+    id: "strawberry-banana-smoothie",
+    name: "Strawberry Banana Smoothie",
+    category: "Shakes & Smoothies",
+    price: 69,
+    unit: "Healthy Smoothie • Pre-order Only",
+    protein: "Vitamin C Rich",
+    badge: "Smoothie",
+    image: "assets/smoothie-strawberry-banana.jpg",
+    emoji: "🍓",
+    description: "Refreshing blend of juicy strawberries and creamy banana—nutritious, balanced, and delicious."
+  },
+  {
+    id: "mango-yogurt-smoothie",
+    name: "Mango Yogurt Smoothie",
+    category: "Shakes & Smoothies",
+    price: 59,
+    unit: "Healthy Smoothie • Pre-order Only",
+    protein: "Probiotic Yogurt",
+    badge: "Smoothie",
+    image: "assets/smoothie-mango-yogurt.jpg",
+    emoji: "🥭",
+    description: "Creamy ripe mango whipped with wholesome probiotic yogurt for gut-friendly nourishment."
+  },
+  {
+    id: "green-goodness-smoothie",
+    name: "Green Goodness Smoothie",
+    category: "Shakes & Smoothies",
+    price: 59,
+    unit: "Healthy Smoothie • Pre-order Only",
+    protein: "Clean Greens",
+    badge: "Smoothie",
+    image: "assets/smoothie-green-goodness.jpg",
+    emoji: "🥬",
+    description: "Nutrient-dense green blend with fresh leaves and crisp natural ingredients for clean energy."
+  },
+  {
+    id: "papaya-sunrise-smoothie",
+    name: "Papaya Sunrise Smoothie",
+    category: "Shakes & Smoothies",
+    price: 49,
+    unit: "Healthy Smoothie • Pre-order Only",
+    protein: "Digestive Friendly",
+    badge: "Smoothie",
+    image: "assets/smoothie-papaya-sunrise.jpg",
+    emoji: "🧡",
+    description: "Smooth, soothing ripe papaya smoothie crafted for light digestion and glowing nutrition."
+  },
+  {
+    id: "oats-smoothie",
+    name: "Oats Smoothie",
+    category: "Shakes & Smoothies",
+    price: 49,
+    unit: "Healthy Smoothie • Pre-order Only",
+    protein: "Slow-Release Energy",
+    badge: "Smoothie",
+    image: "assets/smoothie-oats.jpg",
+    emoji: "🥣",
+    description: "Filling, fiber-rich oats blended into a creamy, balanced meal-on-the-go smoothie."
+  },
+  {
+    id: "peanut-butter-power-shake",
+    name: "Peanut Butter Power Shake",
+    category: "Shakes & Smoothies",
+    price: 79,
+    unit: "Protein Shake • Pre-order Only",
+    protein: "High Protein",
+    badge: "Protein Shake",
+    image: "assets/shake-peanut-butter.jpg",
+    emoji: "🥜",
+    description: "Nutty, protein-rich peanut butter power shake built to fuel workouts and recovery."
+  },
+  {
+    id: "chocolate-protein-shake",
+    name: "Chocolate Protein Shake",
+    category: "Shakes & Smoothies",
+    price: 89,
+    unit: "Protein Shake • Pre-order Only",
+    protein: "Max Protein",
+    badge: "Protein Shake",
+    image: "assets/shake-chocolate-protein.jpg",
+    emoji: "🍫",
+    description: "Rich cocoa protein shake offering guilt-free chocolate indulgence with clean nutrition."
+  },
+  {
+    id: "sattu-shake",
+    name: "Sattu Shake",
+    category: "Shakes & Smoothies",
+    price: 49,
+    unit: "Protein Shake • Pre-order Only",
+    protein: "Desi Plant Protein",
+    badge: "Protein Shake",
+    image: "assets/shake-sattu.jpg",
+    emoji: "💪",
+    description: "Traditional high-protein roasted Bengal gram (sattu) shake—cooling, energizing, and natural."
+  },
+  {
+    id: "dates-almond-shake",
+    name: "Dates & Almond Shake",
+    category: "Shakes & Smoothies",
+    price: 79,
+    unit: "Protein Shake • Pre-order Only",
+    protein: "Nut Protein",
+    badge: "Protein Shake",
+    image: "assets/shake-dates-almond.jpg",
+    emoji: "🌰",
+    description: "Naturally sweetened with dates and blended with crunchy almonds for sustained energy."
   },
 
   // --- Combos ---
