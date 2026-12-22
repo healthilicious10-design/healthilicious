@@ -8,7 +8,7 @@
 window.SHOP_CONFIG = {
   brandName: "Healthilicious",
   brandShort: "HL",
-  tagline: "Eat Healthy • Live Healthy | Goodness in Every Bowl",
+  tagline: "Eat Healthy • Stay Healthy",
   // Primary WhatsApp ordering number (India +91 prefix without '+' or spaces)
   whatsappNumber: "919564338276",
   displayPhone: "+91 95643 38276",
@@ -16,7 +16,7 @@ window.SHOP_CONFIG = {
   currency: "₹",
   email: "",
   hours: "8:00 AM – 8:30 PM | Bowls Freshly Prepared • Soups & Shakes Pre-order Only",
-  footerCopy: "Eat Healthy, Celebrate Joy! Goodness in Every Bowl, Warm Soups & Nourishing Shakes.",
+  footerCopy: "Eat Healthy, Celebrate Joy! Protein Bowls, Warm Soups & Nourishing Shakes.",
   offers: {
     festiveBanner: "Christmas & New Year Special Offer • Valid 15th–24th Dec & 28th Dec–5th Jan",
     subscription: "Extra 5% Off on Monthly Subscription + Free Green Chutney with Veg & Non-Veg Bowls!"
