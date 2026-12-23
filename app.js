@@ -366,21 +366,37 @@
     const emptyEl = document.getElementById("menu-empty");
     if (!grid) return;
 
-    const q = searchQuery.trim().toLowerCase();
+    const q = searchQuery.trim().toLowerCase().replace(/\s+/g, " ");
+    const tokens = q ? q.split(" ") : [];
     let filtered = items.filter((item) => {
+      // When searching, match across ALL menu items regardless of active category tab
       const catMatch =
+        q.length > 0 ||
         activeCategory === "All" ||
         (activeCategory === "Most Ordered" ? Boolean(item.mostOrdered) : item.category === activeCategory);
-      const textMatch =
-        !q ||
-        item.name.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
-        (item.category && item.category.toLowerCase().includes(q)) ||
-        (item.protein && item.protein.toLowerCase().includes(q));
-      return catMatch && textMatch;
+
+      if (!catMatch) return false;
+      if (!q) return true;
+
+      const searchableText = [
+        item.name,
+        item.description,
+        item.category,
+        item.protein,
+        item.unit,
+        item.badge,
+        Array.isArray(item.options) ? item.options.join(" ") : ""
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+
+      // Match either exact substring or all space-separated substrings across title/description/details
+      return searchableText.includes(q) || tokens.every((tok) => searchableText.includes(tok));
     });
 
-    if (activeCategory === "Most Ordered") {
+    if (!q && activeCategory === "Most Ordered") {
       filtered = [...filtered].sort((a, b) => (a.popularOrder || 99) - (b.popularOrder || 99));
     }
 
@@ -511,10 +527,12 @@
   // --- Search Input ---
   const searchInput = document.getElementById("menu-search");
   if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
+    const handleSearch = (e) => {
+      searchQuery = e.target.value || "";
       renderMenu();
-    });
+    };
+    searchInput.addEventListener("input", handleSearch);
+    searchInput.addEventListener("search", handleSearch);
   }
 
   // --- Custom WhatsApp Inquiry Form ---
