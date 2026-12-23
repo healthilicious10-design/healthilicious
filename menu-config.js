@@ -488,6 +488,156 @@ window.MENU_ITEMS = [
     description: "Naturally sweetened with dates and blended with crunchy almonds for sustained energy."
   },
 
+  // --- Poha ---
+  {
+    id: "garden-glow-poha",
+    name: "Garden Glow Poha",
+    category: "Poha",
+    price: 59,
+    unit: "Freshly Prepared",
+    protein: "Colourful Veggies",
+    badge: "Veg",
+    image: "assets/poha/garden-glow-poha.jpg",
+    emoji: "🍛",
+    description: "Fluffy yellow poha tossed with colourful veggies — carrots, green peas, capsicum, and fresh coriander."
+  },
+  {
+    id: "egg-delight-protein-poha",
+    name: "Egg Delight Protein Poha",
+    category: "Poha",
+    price: 69,
+    unit: "Egg Choice Available",
+    protein: "High Protein",
+    badge: "Non-Veg",
+    optionLabel: "Egg Choice",
+    options: ["Egg Bhurji", "Boiled Egg"],
+    image: "assets/poha/egg-delight-protein-poha.jpg",
+    emoji: "🍳",
+    description: "Egg bhurji / boiled egg (as per customer choice) paired with fluffy yellow poha and colourful veggies."
+  },
+  {
+    id: "paneer-delight-poha",
+    name: "Paneer Delight Poha",
+    category: "Poha",
+    price: 89,
+    unit: "Paneer / Tofu Choice",
+    protein: "Paneer / Tofu",
+    badge: "Veg Protein",
+    optionLabel: "Protein Choice",
+    options: ["Paneer", "Tofu"],
+    image: "assets/poha/paneer-delight-poha.jpg",
+    emoji: "🧀",
+    description: "Paneer / tofu (as per customer choice) cooked with fluffy yellow poha and colourful vegetables."
+  },
+
+  // --- Masala Oats ---
+  {
+    id: "veggie-power-oats",
+    name: "Veggie Power Oats",
+    category: "Masala Oats",
+    price: 59,
+    unit: "Freshly Prepared",
+    protein: "Colourful Veggies",
+    badge: "Veg",
+    image: "assets/masala-oats/veggie-power-oats.jpg",
+    emoji: "🥣",
+    description: "Wholesome, hearty savoury masala oats loaded with colourful veggies — carrots, peas, and capsicum."
+  },
+  {
+    id: "eggcellent-masala-oats",
+    name: "Eggcellent Masala Oats",
+    category: "Masala Oats",
+    price: 69,
+    unit: "Egg Choice Available",
+    protein: "High Protein",
+    badge: "Non-Veg",
+    optionLabel: "Egg Choice",
+    options: ["Egg Bhurji", "Boiled Egg"],
+    image: "assets/masala-oats/eggcellent-masala-oats.jpg",
+    emoji: "🥚",
+    description: "Egg bhurji / boiled egg (as per customer choice) served with creamy savoury masala oats."
+  },
+  {
+    id: "paneer-protein-oats",
+    name: "Paneer Protein Oats",
+    category: "Masala Oats",
+    price: 79,
+    unit: "Paneer / Tofu Choice",
+    protein: "Paneer / Tofu",
+    badge: "Veg Protein",
+    optionLabel: "Protein Choice",
+    options: ["Paneer", "Tofu"],
+    image: "assets/masala-oats/paneer-protein-oats.jpg",
+    emoji: "🧀",
+    description: "Paneer / tofu (as per customer choice) paired with thick savoury masala oats and herbs."
+  },
+  {
+    id: "chicken-power-oats",
+    name: "Chicken Power Oats",
+    category: "Masala Oats",
+    price: 89,
+    unit: "Freshly Prepared",
+    protein: "Shredded Chicken",
+    badge: "High Protein",
+    image: "assets/masala-oats/chicken-power-oats.jpg",
+    emoji: "🍗",
+    description: "Hearty savoury masala oats topped generously with tender shredded chicken and warm spices."
+  },
+
+  // --- Quinoa Bowl ---
+  {
+    id: "rainbow-harvest-quinoa",
+    name: "Rainbow Harvest Quinoa",
+    category: "Quinoa Bowl",
+    price: 89,
+    unit: "Freshly Prepared",
+    protein: "Colourful Veggies",
+    badge: "Veg",
+    image: "assets/quinoa-bowl/rainbow-harvest-quinoa.jpg",
+    emoji: "🥗",
+    description: "Protein-packed, nutrient-rich quinoa bowl tossed with colourful veggies — broccoli, carrots, tomatoes, corn, and capsicum."
+  },
+  {
+    id: "egg-delight-quinoa",
+    name: "Egg Delight Quinoa",
+    category: "Quinoa Bowl",
+    price: 99,
+    unit: "Egg Choice Available",
+    protein: "High Protein",
+    badge: "Non-Veg",
+    optionLabel: "Egg Choice",
+    options: ["Egg Bhurji", "Boiled Egg"],
+    image: "assets/quinoa-bowl/egg-delight-quinoa.jpg",
+    emoji: "🥚",
+    description: "Egg bhurji / boiled egg (as per customer choice) served with fluffy quinoa and colourful vegetables."
+  },
+  {
+    id: "paneer-power-quinoa",
+    name: "Paneer Power Quinoa",
+    category: "Quinoa Bowl",
+    price: 99,
+    unit: "Paneer / Tofu Choice",
+    protein: "Paneer / Tofu",
+    badge: "Veg Protein",
+    optionLabel: "Protein Choice",
+    options: ["Paneer", "Tofu"],
+    image: "assets/quinoa-bowl/paneer-power-quinoa.jpg",
+    emoji: "🧀",
+    description: "Paneer / tofu (as per customer choice) with nutrient-rich quinoa and crisp colourful vegetables."
+  },
+  {
+    id: "lean-and-mean-chicken-quinoa",
+    name: "Lean & Mean Chicken Quinoa",
+    category: "Quinoa Bowl",
+    price: 109,
+    unit: "Freshly Prepared",
+    protein: "Shredded Chicken",
+    badge: "High Protein",
+    image: "assets/quinoa-bowl/lean-and-mean-chicken-quinoa.jpg",
+    emoji: "🍗",
+    description: "Fluffy, protein-packed quinoa loaded with tender shredded chicken and colourful garden vegetables."
+  },
+
   // --- Combos ---
   {
     id: "combo-delight-oats-fruit",

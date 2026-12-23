@@ -16,6 +16,7 @@
   let activeCategory = "All";
   let searchQuery = "";
   const quantities = new Map();
+  const selectedOptions = new Map();
 
   // --- Helpers ---
   function sanitizePhone(num) {
@@ -42,13 +43,17 @@
       .replace(/'/g, "&#39;");
   }
 
-  function buildItemOrderUrl(item, qty) {
+  function buildItemOrderUrl(item, qty, selectedChoice) {
     const total = formatPrice(Number(item.price) * qty);
     const details = [item.unit, item.protein].filter(Boolean).join(" • ");
     const detailPart = details ? ` (${details})` : "";
+    const choiceLine = selectedChoice
+      ? `• ${item.optionLabel || "Choice"}: ${selectedChoice}\n`
+      : "";
     const msg =
       `Hello ${cfg.brandName || "Healthilicious"}! I would like to order:\n` +
-      `• Bowl: ${item.name}${detailPart}\n` +
+      `• Item: ${item.name}${detailPart}\n` +
+      choiceLine +
       `• Quantity: ${qty}\n` +
       `• Offer Price Total: ${total}\n\n` +
       `Please confirm availability and order details.`;
@@ -291,6 +296,9 @@
     "Oats & Fruits",
     "Winter Soups",
     "Shakes & Smoothies",
+    "Poha",
+    "Masala Oats",
+    "Quinoa Bowl",
     "Combos"
   ];
 
@@ -363,6 +371,14 @@
     grid.innerHTML = filtered
       .map((item) => {
         const qty = quantities.get(item.id) || 1;
+        const hasOptions = Array.isArray(item.options) && item.options.length > 0;
+        const selectedChoice = hasOptions
+          ? selectedOptions.get(item.id) || item.options[0]
+          : "";
+        if (hasOptions && !selectedOptions.has(item.id)) {
+          selectedOptions.set(item.id, selectedChoice);
+        }
+
         const visualMarkup = item.image
           ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" width="720" height="540" loading="lazy" decoding="async">`
           : `<span class="food-emoji-3d" aria-hidden="true">${escapeHtml(item.emoji || "🥗")}</span>`;
@@ -377,6 +393,20 @@
 
         const regularStrike = item.regularPrice
           ? `<span class="price-strike">${escapeHtml(formatPrice(item.regularPrice))}</span>`
+          : "";
+
+        const optionsMarkup = hasOptions
+          ? `<div class="food-options" role="radiogroup" aria-label="${escapeHtml(item.optionLabel || "Choice")} for ${escapeHtml(item.name)}">
+              <span class="food-options-label">${escapeHtml(item.optionLabel || "Choice")}:</span>
+              <div class="food-options-pills">
+                ${item.options
+                  .map(
+                    (opt) =>
+                      `<button type="button" class="option-pill ${opt === selectedChoice ? "active" : ""}" data-option="${escapeHtml(opt)}" aria-pressed="${opt === selectedChoice ? "true" : "false"}">${escapeHtml(opt)}</button>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
           : "";
 
         return `
@@ -395,6 +425,7 @@
               </div>
               <h3 class="food-title">${escapeHtml(item.name)}</h3>
               <p class="food-desc">${escapeHtml(item.description)}</p>
+              ${optionsMarkup}
               <div class="food-actions">
                 <div class="qty-control" aria-label="Quantity for ${escapeHtml(item.name)}">
                   <button type="button" class="qty-btn" data-action="dec" aria-label="Decrease quantity">−</button>
@@ -402,7 +433,7 @@
                   <button type="button" class="qty-btn" data-action="inc" aria-label="Increase quantity">+</button>
                 </div>
                 <a
-                  href="${escapeHtml(buildItemOrderUrl(item, qty))}"
+                  href="${escapeHtml(buildItemOrderUrl(item, qty, selectedChoice))}"
                   class="btn btn-wa order-btn"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -423,6 +454,21 @@
 
       const qtySpan = card.querySelector("[data-qty]");
       const orderLink = card.querySelector("[data-order-link]");
+      const optionBtns = card.querySelectorAll("[data-option]");
+
+      optionBtns.forEach((optBtn) => {
+        optBtn.addEventListener("click", () => {
+          const choice = optBtn.dataset.option;
+          selectedOptions.set(id, choice);
+          optionBtns.forEach((b) => {
+            const isActive = b === optBtn;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-pressed", String(isActive));
+          });
+          const qty = quantities.get(id) || 1;
+          if (orderLink) orderLink.href = buildItemOrderUrl(item, qty, choice);
+        });
+      });
 
       card.querySelectorAll(".qty-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -430,7 +476,8 @@
           qty = btn.dataset.action === "inc" ? Math.min(99, qty + 1) : Math.max(1, qty - 1);
           quantities.set(id, qty);
           if (qtySpan) qtySpan.textContent = String(qty);
-          if (orderLink) orderLink.href = buildItemOrderUrl(item, qty);
+          const choice = selectedOptions.get(id) || "";
+          if (orderLink) orderLink.href = buildItemOrderUrl(item, qty, choice);
         });
       });
     });
