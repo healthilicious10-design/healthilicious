@@ -1,6 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://healthilicious.co.in/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://healthilicious.co.in/assets/non-veg-bowls/large-chicken-bowl.jpg</image:loc>
+      <image:title>Large Chicken Protein Bowl — Healthilicious Kolkata</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://healthilicious.co.in/assets/veg-bowls/large-veg-bowl.jpg</image:loc>
+      <image:title>Large Veg Protein Bowl — Healthilicious Kolkata</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://healthilicious.co.in/assets/poha/garden-glow-poha.jpg</image:loc>
+      <image:title>Garden Glow Poha — Healthy Breakfast in Kolkata</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://healthilicious.co.in/assets/masala-oats/veggie-power-oats.jpg</image:loc>
+      <image:title>Veggie Power Masala Oats — Healthilicious Kolkata</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://healthilicious.co.in/assets/quinoa-bowl/rainbow-harvest-quinoa.jpg</image:loc>
+      <image:title>Rainbow Harvest Quinoa Bowl — Healthilicious Kolkata</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://healthilicious.co.in/assets/winter-soups/soup-classic-tomato.jpg</image:loc>
+      <image:title>Classic Tomato Soup — Healthy Winter Soups in Kolkata</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://healthilicious.co.in/assets/shakes-and-smoothies/shake-chocolate-protein.jpg</image:loc>
+      <image:title>Chocolate Protein Shake — Healthilicious Kolkata</image:title>
+    </image:image>
   </url>
 </urlset>

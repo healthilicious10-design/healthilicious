@@ -108,32 +108,54 @@
         .join("");
     }
 
-    // Update JSON-LD structured data dynamically
+    // Update JSON-LD structured data dynamically (grouped by MenuSection)
     const schemaEl = document.getElementById("seo-schema");
     if (schemaEl) {
       try {
         const schema = JSON.parse(schemaEl.textContent);
-        schema.name = cfg.brandName || schema.name;
-        schema.telephone = cfg.displayPhone || schema.telephone;
-        schema.hasMenu = {
-          "@type": "Menu",
-          hasMenuSection: [
-            {
-              "@type": "MenuSection",
-              name: "Healthilicious Special Menu",
-              hasMenuItem: items.map((item) => ({
-                "@type": "MenuItem",
-                name: item.name,
-                description: item.description,
-                offers: {
-                  "@type": "Offer",
-                  price: String(item.price),
-                  priceCurrency: currency === "₹" ? "INR" : "USD"
-                }
-              }))
+        const siteOrigin = "https://healthilicious.co.in/";
+        const grouped = new Map();
+        items.forEach((item) => {
+          const cat = item.category || "Menu";
+          if (!grouped.has(cat)) grouped.set(cat, []);
+          grouped.get(cat).push({
+            "@type": "MenuItem",
+            name: item.name,
+            description: item.description,
+            image: item.image ? `${siteOrigin}${item.image}` : undefined,
+            offers: {
+              "@type": "Offer",
+              price: String(item.price),
+              priceCurrency: currency === "₹" ? "INR" : "USD",
+              availability: "https://schema.org/InStock"
             }
-          ]
+          });
+        });
+
+        const menuObj = {
+          "@type": "Menu",
+          name: `${cfg.brandName || "Healthilicious"} Menu`,
+          hasMenuSection: Array.from(grouped.entries()).map(([catName, catItems]) => ({
+            "@type": "MenuSection",
+            name: catName,
+            hasMenuItem: catItems
+          }))
         };
+
+        if (Array.isArray(schema["@graph"])) {
+          const businessNode = schema["@graph"].find(
+            (n) => n && n["@type"] === "FoodEstablishment"
+          );
+          if (businessNode) {
+            businessNode.name = cfg.brandName || businessNode.name;
+            businessNode.telephone = cfg.displayPhone || businessNode.telephone;
+            businessNode.hasMenu = menuObj;
+          }
+        } else {
+          schema.name = cfg.brandName || schema.name;
+          schema.telephone = cfg.displayPhone || schema.telephone;
+          schema.hasMenu = menuObj;
+        }
         schemaEl.textContent = JSON.stringify(schema);
       } catch (_) {
         // Keep static JSON-LD fallback
@@ -167,13 +189,15 @@
     if (slides.length === 0) return;
 
     track.innerHTML = slides
-      .map(({ item }) => {
+      .map(({ item }, idx) => {
         const strike = item.regularPrice
           ? `<span class="price-strike">${escapeHtml(formatPrice(item.regularPrice))}</span>`
           : "";
+        const altText = `${item.name} — ${item.protein || item.category} by Healthilicious Kolkata`;
+        const imgPriority = idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
         return `
           <div class="carousel-slide">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" width="720" height="540" decoding="async">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(altText)}" width="1152" height="864" ${imgPriority} decoding="async">
             <div class="carousel-slide-overlay">
               <div class="carousel-slide-meta">
                 <span class="carousel-slide-badge">${escapeHtml(item.protein || item.category)}</span>
@@ -379,8 +403,9 @@
           selectedOptions.set(item.id, selectedChoice);
         }
 
+        const altText = `${item.name} — ${item.category}${item.protein ? ` (${item.protein})` : ""} at Healthilicious Kolkata`;
         const visualMarkup = item.image
-          ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" width="720" height="540" loading="lazy" decoding="async">`
+          ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(altText)}" width="1152" height="864" loading="lazy" decoding="async">`
           : `<span class="food-emoji-3d" aria-hidden="true">${escapeHtml(item.emoji || "🥗")}</span>`;
 
         const badgeMarkup = item.badge

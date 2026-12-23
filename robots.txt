@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Allow: /assets/
 
 Sitemap: https://healthilicious.co.in/sitemap.xml
