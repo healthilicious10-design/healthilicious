@@ -323,6 +323,8 @@
     "Poha",
     "Masala Oats",
     "Quinoa Bowl",
+    "Sandwiches",
+    "Toast",
     "Combos"
   ];
 
@@ -420,6 +422,7 @@
         }
 
         const altText = `${item.name} — ${item.category}${item.protein ? ` (${item.protein})` : ""} at Healthilicious Kolkata`;
+        const isPoster = item.imageFit === "contain";
         const visualMarkup = item.image
           ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(altText)}" width="1152" height="864" loading="lazy" decoding="async">`
           : `<span class="food-emoji-3d" aria-hidden="true">${escapeHtml(item.emoji || "🥗")}</span>`;
@@ -453,7 +456,7 @@
         return `
         <div class="food-card-wrap">
           <article class="food-card" data-id="${escapeHtml(item.id)}">
-            <div class="food-visual">
+            <div class="food-visual${isPoster ? " poster-visual" : ""}">
               ${visualMarkup}
               ${badgeMarkup}
               ${macroMarkup}

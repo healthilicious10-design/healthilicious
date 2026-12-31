@@ -638,6 +638,226 @@ window.MENU_ITEMS = [
     description: "Fluffy, protein-packed quinoa loaded with tender shredded chicken and colourful garden vegetables."
   },
 
+  // --- Sandwiches (Pre-order only | 9 AM – 9 PM) ---
+  {
+    id: "corn-veg-sandwich",
+    name: "Corn & Veg Sandwich",
+    category: "Sandwiches",
+    price: 59,
+    unit: "Multigrain Bread • Pre-order",
+    protein: "Fresh Ingredients",
+    badge: "Veg",
+    image: "assets/sandwiches/corn-veg-sandwich.jpg",
+    emoji: "🥪",
+    description: "Sweet corn, capsicum, carrot, onion & herbs."
+  },
+  {
+    id: "classic-egg-sandwich",
+    name: "Classic Egg Sandwich",
+    category: "Sandwiches",
+    price: 69,
+    unit: "Multigrain Bread • Pre-order",
+    protein: "High Protein",
+    badge: "Egg",
+    image: "assets/sandwiches/classic-egg-sandwich.jpg",
+    emoji: "🥪",
+    description: "Scrambled egg, onion, tomato & pepper."
+  },
+  {
+    id: "aloo-masala-sandwich",
+    name: "Aloo Masala Sandwich",
+    category: "Sandwiches",
+    price: 59,
+    unit: "Multigrain Bread • Pre-order",
+    protein: "Fresh Ingredients",
+    badge: "Veg",
+    image: "assets/sandwiches/aloo-masala-sandwich.jpg",
+    emoji: "🥪",
+    description: "Boiled potato, onion, coriander & mild spices."
+  },
+  {
+    id: "soya-protein-sandwich",
+    name: "Soya Protein Sandwich",
+    category: "Sandwiches",
+    price: 69,
+    unit: "Multigrain Bread • Pre-order",
+    protein: "High Protein",
+    badge: "Veg Protein",
+    image: "assets/sandwiches/soya-protein-sandwich.jpg",
+    emoji: "🥪",
+    description: "Soya chunks, onion, capsicum & green chutney."
+  },
+  {
+    id: "paneer-tikka-sandwich",
+    name: "Paneer Tikka Sandwich",
+    category: "Sandwiches",
+    price: 79,
+    unit: "Multigrain Bread • Pre-order",
+    protein: "High Protein",
+    badge: "Veg Protein",
+    image: "assets/sandwiches/paneer-tikka-sandwich.jpg",
+    emoji: "🥪",
+    description: "Paneer, capsicum, onion & mint chutney."
+  },
+  {
+    id: "classic-chicken-sandwich",
+    name: "Classic Chicken Sandwich",
+    category: "Sandwiches",
+    price: 89,
+    unit: "Multigrain Bread • Pre-order",
+    protein: "High Protein",
+    badge: "Non-Veg",
+    image: "assets/sandwiches/classic-chicken-sandwich.jpg",
+    emoji: "🥪",
+    description: "Grilled chicken, lettuce, tomato & mint chutney."
+  },
+  {
+    id: "double-chicken-sandwich",
+    name: "Double Chicken Sandwich",
+    category: "Sandwiches",
+    price: 109,
+    unit: "Multigrain Bread • Pre-order",
+    protein: "High Protein",
+    badge: "Non-Veg",
+    image: "assets/sandwiches/double-chicken-sandwich.jpg",
+    emoji: "🥪",
+    description: "Extra chicken, lettuce, tomato & mint chutney."
+  },
+
+  // --- Toast (Pre-order | 9 AM – 9 PM) ---
+  {
+    id: "corn-cheese-toast",
+    name: "Corn & Cheese Toast",
+    category: "Toast",
+    price: 59,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Veg",
+    image: "assets/toast/corn-cheese-toast.jpg",
+    emoji: "🍞",
+    description: "Sweet corn, cheese & herbs."
+  },
+  {
+    id: "masala-aloo-toast",
+    name: "Masala Aloo Toast",
+    category: "Toast",
+    price: 49,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Veg",
+    image: "assets/toast/masala-aloo-toast.jpg",
+    emoji: "🍞",
+    description: "Spiced potato, onion & coriander."
+  },
+  {
+    id: "garlic-butter-toast",
+    name: "Garlic Butter Toast",
+    category: "Toast",
+    price: 49,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Veg",
+    image: "assets/toast/garlic-butter-toast.jpg",
+    emoji: "🍞",
+    description: "Garlic, butter & herbs."
+  },
+  {
+    id: "egg-toast",
+    name: "Egg Toast",
+    category: "Toast",
+    price: 59,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Egg",
+    image: "assets/toast/egg-toast.jpg",
+    emoji: "🍞",
+    description: "Scrambled egg & seasoning."
+  },
+  {
+    id: "double-egg-toast",
+    name: "Double Egg Toast",
+    category: "Toast",
+    price: 69,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Egg",
+    image: "assets/toast/double-egg-toast.jpg",
+    emoji: "🍞",
+    description: "Double portion of egg goodness."
+  },
+  {
+    id: "peanut-butter-toast",
+    name: "Peanut Butter Toast",
+    category: "Toast",
+    price: 69,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Veg",
+    image: "assets/toast/peanut-butter-toast.jpg",
+    emoji: "🍞",
+    description: "Peanut butter & banana."
+  },
+  {
+    id: "amul-butter-toast",
+    name: "Amul Butter Toast",
+    category: "Toast",
+    price: 39,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Veg",
+    image: "assets/toast/amul-butter-toast.jpg",
+    emoji: "🍞",
+    description: "Creamy Amul butter."
+  },
+  {
+    id: "chicken-toast",
+    name: "Chicken Toast",
+    category: "Toast",
+    price: 79,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Non-Veg",
+    image: "assets/toast/chicken-toast.jpg",
+    emoji: "🍞",
+    description: "Chicken, veggies & cheese."
+  },
+  {
+    id: "paneer-toast",
+    name: "Paneer Toast",
+    category: "Toast",
+    price: 69,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Veg",
+    image: "assets/toast/paneer-toast.jpg",
+    emoji: "🍞",
+    description: "Paneer, capsicum & cheese."
+  },
+  {
+    id: "banana-toast",
+    name: "Banana Toast",
+    category: "Toast",
+    price: 39,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Sweet",
+    image: "assets/toast/banana-toast.jpg",
+    emoji: "🍞",
+    description: "Banana & honey."
+  },
+  {
+    id: "apple-cinnamon-toast",
+    name: "Apple Cinnamon Toast",
+    category: "Toast",
+    price: 49,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Sweet",
+    image: "assets/toast/apple-cinnamon-toast.jpg",
+    emoji: "🍞",
+    description: "Apple, cinnamon & honey."
+  },
+  {
+    id: "fruit-jam-toast",
+    name: "Fruit Jam Toast",
+    category: "Toast",
+    price: 39,
+    unit: "Pre-order • 9 AM – 9 PM",
+    badge: "Sweet",
+    image: "assets/toast/fruit-jam-toast.jpg",
+    emoji: "🍞",
+    description: "Fresh fruit jam."
+  },
+
   // --- Combos ---
   {
     id: "combo-delight-oats-fruit",

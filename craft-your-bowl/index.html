@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Craft Your Own Bowl | Healthilicious Kolkata</title>
+  <meta name="title" content="Craft Your Own Bowl | Healthilicious Kolkata">
+  <meta name="description" content="Customise an existing Healthilicious protein bowl or build your own bowl from scratch with live estimated calories, protein, carbs, fat, and easy WhatsApp ordering in Kolkata.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#15803d">
+  <link rel="canonical" href="https://healthilicious.co.in/craft-your-bowl/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://healthilicious.co.in/craft-your-bowl/">
+  <meta property="og:title" content="Craft Your Own Bowl | Healthilicious Kolkata">
+  <meta property="og:description" content="Your Bowl. Your Ingredients. Your Nutrition. Your Way. Build a custom healthy bowl with live nutrition estimates and order on WhatsApp.">
+  <meta property="og:image" content="https://healthilicious.co.in/assets/non-veg-bowls/large-chicken-bowl.jpg">
+
+  <link rel="icon" type="image/png" href="../assets/healthilicious-logo.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="craft-bowl.css">
+
+  <script src="../menu-config.js" defer></script>
+  <script src="bowl-config.js" defer></script>
+  <script src="bowl-engine.js" defer></script>
+  <script src="craft-bowl.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#builder-main">Skip to Craft Your Own Bowl builder</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="../" class="brand" aria-label="Healthilicious Home">
+        <img src="../assets/healthilicious-logo.png" alt="Healthilicious logo" class="brand-logo" width="68" height="55">
+        <span class="brand-text">
+          <strong id="cb-brand-name">Healthilicious</strong>
+          <small id="cb-brand-tagline">Eat Healthy • Stay Healthy</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="cb-nav-toggle" type="button" aria-expanded="false" aria-controls="cb-primary-nav" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="cb-primary-nav" aria-label="Main navigation">
+        <a href="../#menu">Full Menu</a>
+        <a href="./" class="nav-active-link">Craft Your Bowl</a>
+        <a href="../#contact">Contact</a>
+        <a href="#" class="btn btn-wa btn-sm" id="cb-nav-wa" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">💬</span> WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="builder-main">
+    <!-- Hero Intro -->
+    <section class="cb-hero">
+      <div class="container cb-hero-inner">
+        <span class="pill-badge">🥗 Interactive Custom Bowl Builder</span>
+        <h1>Craft Your <span class="text-gradient">Own Bowl</span></h1>
+        <p class="cb-hero-sub">Your Bowl. Your Ingredients. Your Nutrition. Your Way.</p>
+        <p class="cb-hero-desc">
+          Start with a popular Healthilicious recipe or build a fresh bowl from scratch. Watch your <strong>estimated nutrition</strong> update instantly, then send your customised order directly on WhatsApp.
+        </p>
+
+        <!-- Mode Switcher (Mode A vs Mode B) -->
+        <div class="mode-grid" role="tablist" aria-label="Bowl customisation mode">
+          <button type="button" class="mode-card" id="mode-existing-btn" role="tab" aria-selected="false" data-mode="existing">
+            <span class="mode-icon" aria-hidden="true">✨</span>
+            <span class="mode-copy">
+              <strong>Customise an Existing Bowl</strong>
+              <small>Start from a signature Healthilicious bowl, remove or swap items &amp; add extras.</small>
+            </span>
+          </button>
+          <button type="button" class="mode-card active" id="mode-scratch-btn" role="tab" aria-selected="true" data-mode="scratch">
+            <span class="mode-icon" aria-hidden="true">🥣</span>
+            <span class="mode-copy">
+              <strong>Build Your Own Bowl</strong>
+              <small>Start from an empty bowl and choose your size, base, protein, veggies, extras &amp; dressing.</small>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Builder Workspace -->
+    <section class="section cb-workspace-section">
+      <div class="container cb-layout">
+        <!-- Left Column: Steps & Ingredients -->
+        <div class="cb-steps-col">
+          <!-- Mode A: Pre-Designed Recipe Picker -->
+          <div class="cb-panel hidden" id="recipe-picker-panel">
+            <div class="cb-panel-head">
+              <div>
+                <span class="cb-step-tag">Mode A</span>
+                <h2>Choose a Starting Bowl</h2>
+                <p>Select any existing Healthilicious menu bowl to load its ingredients.</p>
+              </div>
+            </div>
+            <div class="recipe-grid" id="recipe-grid"></div>
+          </div>
+
+          <!-- Step 1: Select Bowl Size -->
+          <div class="cb-panel" id="step-size">
+            <div class="cb-panel-head">
+              <div>
+                <span class="cb-step-tag">Step 1</span>
+                <h2>Select Bowl Size</h2>
+                <p>Base bowl size sets your starting portion scale.</p>
+              </div>
+            </div>
+            <div class="size-grid" id="size-grid"></div>
+          </div>
+
+          <!-- Steps 2-6: Dynamic Ingredient Categories -->
+          <div id="ingredient-steps-container"></div>
+
+          <!-- Nutrition Disclaimer -->
+          <div class="cb-disclaimer-box">
+            <p><strong>Nutrition note:</strong> <span id="nutrition-disclaimer-text"></span></p>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Live Preview + Nutrition + Order Summary (Desktop >= 980px) / Bottom-Sheet Popup (< 980px) -->
+        <aside class="cb-summary-col" id="cb-summary-col" aria-label="Live bowl summary">
+          <div class="cb-sheet-backdrop" id="cb-sheet-backdrop" aria-hidden="true"></div>
+          <div class="cb-summary-card" id="summary-card" role="region" aria-labelledby="summary-bowl-title">
+            <div class="cb-sheet-handle" aria-hidden="true"></div>
+            <div class="cb-summary-top">
+              <div>
+                <span class="cb-step-tag" id="summary-mode-label">Build Your Own Bowl</span>
+                <h2 id="summary-bowl-title">Your Custom Bowl</h2>
+              </div>
+              <div class="cb-summary-actions">
+                <button type="button" class="btn-reset" id="reset-bowl-btn" title="Start over">Reset</button>
+                <button type="button" class="cb-sheet-close" id="cb-sheet-close" aria-label="Close review and order popup">&times;</button>
+              </div>
+            </div>
+
+            <!-- Selected Ingredients Count -->
+            <p class="bowl-preview-caption" id="bowl-preview-caption">0 ingredients selected</p>
+
+            <!-- Live Nutrition Dashboard -->
+            <div class="nutrition-box" aria-live="polite">
+              <div class="nutrition-head">
+                <h3>Estimated Nutrition</h3>
+                <span class="est-pill">Estimate</span>
+              </div>
+
+              <div class="protein-highlight">
+                <div>
+                  <span class="macro-label">Protein</span>
+                  <strong class="protein-value"><span id="nut-protein">0</span> g</strong>
+                </div>
+                <div class="protein-bar-wrap">
+                  <div class="macro-track"><div class="macro-fill protein-fill" id="bar-protein"></div></div>
+                  <small id="target-protein-label">Ref. target: 32 g</small>
+                </div>
+              </div>
+
+              <div class="macro-grid">
+                <div class="macro-card">
+                  <span class="macro-label">Calories</span>
+                  <strong><span id="nut-calories">0</span> kcal</strong>
+                  <div class="macro-track"><div class="macro-fill cal-fill" id="bar-calories"></div></div>
+                </div>
+                <div class="macro-card">
+                  <span class="macro-label">Carbs</span>
+                  <strong><span id="nut-carbs">0</span> g</strong>
+                  <div class="macro-track"><div class="macro-fill carb-fill" id="bar-carbs"></div></div>
+                </div>
+                <div class="macro-card">
+                  <span class="macro-label">Fat</span>
+                  <strong><span id="nut-fat">0</span> g</strong>
+                  <div class="macro-track"><div class="macro-fill fat-fill" id="bar-fat"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selected Ingredients Breakdown -->
+            <div class="selected-breakdown">
+              <div class="breakdown-head">
+                <h3>Order Summary</h3>
+                <span id="summary-size-badge" class="size-badge">Medium</span>
+              </div>
+              <div id="summary-ingredients-list" class="summary-ingredients-list">
+                <p class="empty-summary">No ingredients added yet.</p>
+              </div>
+            </div>
+
+            <!-- Customer Details for WhatsApp Order -->
+            <form id="cb-order-form" class="cb-order-form" novalidate>
+              <div class="field">
+                <label for="cb-cust-name">Your Name <span class="req">*</span></label>
+                <input type="text" id="cb-cust-name" placeholder="e.g., Rahul" required>
+              </div>
+              <div class="field">
+                <label for="cb-cust-address">Delivery Address / Pickup Area <span class="req">*</span></label>
+                <textarea id="cb-cust-address" rows="2" placeholder="Enter your address or pickup area in Kolkata" required></textarea>
+              </div>
+              <p class="cb-error hidden" id="cb-form-error" role="alert"></p>
+              <button type="submit" class="btn btn-wa btn-full cb-wa-submit" id="cb-order-btn">
+                ORDER YOUR BOWL ON WHATSAPP
+              </button>
+              <p class="cb-wa-note">Opens WhatsApp with your full custom order so you can review and send. Your order is confirmed only after our kitchen replies.</p>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Bottom Summary Bar -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar">
+    <div class="msb-metrics">
+      <strong id="msb-count">0 items</strong>
+      <span id="msb-macros">0 kcal • 0g Protein</span>
+    </div>
+    <button type="button" id="msb-review-btn" class="btn btn-primary btn-sm" aria-haspopup="dialog" aria-controls="summary-card" aria-expanded="false">Review &amp; Order</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-wrap">
+        <img src="../assets/healthilicious-logo.png" alt="Healthilicious logo" class="footer-logo" width="76" height="61" loading="lazy">
+        <div>
+          <strong>Healthilicious</strong>
+          <p>Eat Healthy, Celebrate Joy! Protein Bowls, Warm Soups &amp; Nourishing Shakes.</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../">Home</a>
+        <a href="../#menu">Menu</a>
+        <a href="#top">Back to Top</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+      <p class="copyright">&copy; <span id="cb-year"></span> Healthilicious. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

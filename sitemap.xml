@@ -3,9 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://healthilicious.co.in/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://healthilicious.co.in/assets/healthilicious-og-image.jpg</image:loc>
+      <image:title>Healthilicious — Fresh Healthy Protein Bowls in Kolkata</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://healthilicious.co.in/assets/non-veg-bowls/large-chicken-bowl.jpg</image:loc>
       <image:title>Large Chicken Protein Bowl — Healthilicious Kolkata</image:title>
@@ -34,5 +38,11 @@
       <image:loc>https://healthilicious.co.in/assets/shakes-and-smoothies/shake-chocolate-protein.jpg</image:loc>
       <image:title>Chocolate Protein Shake — Healthilicious Kolkata</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://healthilicious.co.in/craft-your-bowl/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>
