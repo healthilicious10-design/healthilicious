@@ -400,6 +400,8 @@
 
     if (!q && activeCategory === "Most Ordered") {
       filtered = [...filtered].sort((a, b) => (a.popularOrder || 99) - (b.popularOrder || 99));
+    } else if (!q && activeCategory !== "All") {
+      filtered = [...filtered].sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
     }
 
     if (filtered.length === 0) {

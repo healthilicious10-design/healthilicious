@@ -331,9 +331,9 @@ window.MENU_ITEMS = [
   },
   {
     id: "hot-and-sour-soup",
-    name: "Hot & Sour Soup",
+    name: "Hot Mushroom Soup",
     category: "Winter Soups",
-    price: 59,
+    price: 89,
     unit: "Signature Soup • Pre-order Only",
     protein: "Tangy & Spicy",
     badge: "Signature",
@@ -402,18 +402,6 @@ window.MENU_ITEMS = [
     image: "assets/shakes-and-smoothies/smoothie-mango-yogurt.jpg",
     emoji: "🥭",
     description: "Creamy ripe mango whipped with wholesome probiotic yogurt for gut-friendly nourishment."
-  },
-  {
-    id: "green-goodness-smoothie",
-    name: "Green Goodness Smoothie",
-    category: "Shakes & Smoothies",
-    price: 59,
-    unit: "Healthy Smoothie • Pre-order Only",
-    protein: "Clean Greens",
-    badge: "Smoothie",
-    image: "assets/shakes-and-smoothies/smoothie-green-goodness.jpg",
-    emoji: "🥬",
-    description: "Nutrient-dense green blend with fresh leaves and crisp natural ingredients for clean energy."
   },
   {
     id: "papaya-sunrise-smoothie",
