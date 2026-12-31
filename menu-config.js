@@ -15,7 +15,7 @@ window.SHOP_CONFIG = {
   secondaryPhone: "+91 90382 66178",
   currency: "₹",
   email: "",
-  hours: "8:00 AM – 8:30 PM | Bowls Freshly Prepared • Soups & Shakes Pre-order Only",
+  hours: "9:00 AM – 9:00 PM | Bowls Freshly Prepared • Soups & Shakes Pre-order Only",
   footerCopy: "Eat Healthy, Celebrate Joy! Protein Bowls, Warm Soups & Nourishing Shakes.",
   offers: {
     festiveBanner: "Christmas & New Year Special Offer • Valid 15th–24th Dec & 28th Dec–5th Jan",
